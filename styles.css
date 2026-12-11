@@ -172,6 +172,31 @@ h1 {
 /* the credit tucks under the name (the h1's own line box is the gap); the statement below it outranks it */
 .hero h1 { margin-bottom: 0; }
 .hero-by { font-weight: 500; color: var(--ink-soft); }
+/* the rotating role, on repeat: written in left to right, held, scribbled out, erased right to left.
+   One soft-edged mask does both the pencil and the eraser: --wipe 100% = blank, 0% = all there. */
+.role {
+  position: relative; display: inline-block; white-space: nowrap;
+  font-weight: 800; color: var(--ink);
+  --wipe: 0%;
+  -webkit-mask: linear-gradient(to right, #000 50%, transparent 58%) var(--wipe) 0 / 260% 100% no-repeat;
+          mask: linear-gradient(to right, #000 50%, transparent 58%) var(--wipe) 0 / 260% 100% no-repeat;
+}
+@property --wipe { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.role.is-writing { animation: role-write var(--write, 0.9s) cubic-bezier(0.45, 0.05, 0.4, 1) both; }
+.role.is-erasing { animation: role-write 0.55s cubic-bezier(0.55, 0, 0.75, 0.4) reverse both; }
+@keyframes role-write { from { --wipe: 100%; } to { --wipe: 0%; } }
+.role-strike {
+  position: absolute; left: -3%; top: 50%; width: 106%; height: 0.9em;
+  transform: translateY(-50%); overflow: visible; pointer-events: none;
+}
+.role-strike path {
+  fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* the pen moves left to right: a clip, not a dash (dashes on a stretched, non-scaling stroke measure wrong).
+   The transition lives on the "in" state only, so the reset snaps instead of un-drawing. */
+.role-strike { clip-path: inset(-20% 100% -20% 0); }
+.role.is-struck .role-strike { clip-path: inset(-20% 0 -20% 0); transition: clip-path 0.6s cubic-bezier(0.45, 0, 0.55, 1); }
 .hero-what {
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   font-weight: 500;

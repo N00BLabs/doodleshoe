@@ -9,6 +9,35 @@
     if (e.target.closest('a') && e.currentTarget.matches(':popover-open')) e.currentTarget.hidePopover();
   });
 
+  // hero role, on repeat: write (left to right), hold 2.5s, scribble, erase (right to left), next.
+  // Reduced motion and no-JS keep the first title, written and still.
+  const role = document.querySelector('.hero .role');
+  if (role && motionOK && !qs.has('plain')) {
+    const ROLES = ['UI Design Engineer', 'Product Designer', 'UX & UI Designer', 'AI Implementation Partner'];
+    const text = role.querySelector('.role-text');
+    let i = 0;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const play = async (cls, ms) => { role.classList.remove(cls); void role.offsetWidth; role.classList.add(cls); await wait(ms); };
+    (async () => {
+      for (;;) {
+        const writeMs = 300 + ROLES[i].length * 32;   // a pencil takes longer over more letters
+        role.style.setProperty('--write', writeMs + 'ms');
+        await play('is-writing', writeMs);
+        role.classList.remove('is-writing');
+        await wait(2500);
+        while (document.hidden) await wait(500);     // don't churn in a background tab
+        role.classList.add('is-struck'); await wait(650);
+        await play('is-erasing', 600);
+        i = (i + 1) % ROLES.length;
+        text.textContent = ROLES[i];
+        role.classList.remove('is-struck', 'is-erasing');
+        role.style.setProperty('--wipe', '100%');     // stay blank until the pencil starts
+        await wait(150);
+        role.style.removeProperty('--wipe');
+      }
+    })();
+  }
+
   if (motionOK && !qs.has('plain')) {
     root.classList.add('js-anim');
     // the sticky panel is clipped to the viewport — below this height the stacked layout is honest instead.

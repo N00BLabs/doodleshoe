@@ -1,15 +1,15 @@
 {
   "enabledPlugins": {
-    "deviceroy@doodleshoe": true,
-    "ui-surgeon@doodleshoe": true,
-    "key-components@doodleshoe": true,
-    "test-mite@doodleshoe": true,
-    "app-store@doodleshoe": true,
-    "noob-inc@doodleshoe": true,
-    "last-push@doodleshoe": true
+    "deviceroy@noob-labs": true,
+    "ui-surgeon@noob-labs": true,
+    "key-components@noob-labs": true,
+    "test-mite@noob-labs": true,
+    "app-store@noob-labs": true,
+    "noob-inc@noob-labs": true,
+    "last-push@noob-labs": true
   },
   "extraKnownMarketplaces": {
-    "doodleshoe": {
+    "noob-labs": {
       "source": {
         "source": "github",
         "repo": "N00BLabs/skills"

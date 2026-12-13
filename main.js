@@ -1,4 +1,4 @@
-// Schubaru — one rAF loop drives everything. No frameworks were harmed.
+// N00B Labs — one rAF loop drives everything. No frameworks were harmed.
 (() => {
   const motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
   const root = document.documentElement;
